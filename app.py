@@ -115,7 +115,7 @@ with main_col:
         if model == "langchain" and st.session_state.show_weather:
             city = st.text_input("Enter city for weather:", key="weather_city")
             if city:
-                weather_api_key = "25dda99300c90d0a8879301ae031ac5d"
+                weather_api_key = "<enter ur api key>"
                 weather_info = get_weather(city, weather_api_key)
                 st.info(weather_info)
         # Send button logic
@@ -181,3 +181,4 @@ def get_weather(city, api_key):
             return f"Could not get weather for {city}: {data.get('message', 'Unknown error')}"
     except Exception as e:
         return f"Error fetching weather: {e}"
+
