@@ -6,12 +6,12 @@ import asyncio
 import os
 import sys
 from dotenv import load_dotenv
-sys.path.append(r"C:\Users\rkgul\Documents\projects\pdf-rag-llm")
+sys.path.append(r"<enter ur path where project is located")
 from app import PDFRAG
 
 router = APIRouter()
 
-pdf_path = r"C:\Users\rkgul\Documents\projects\pdf-rag-llm\test_sample.pdf"  # Or your actual PDF
+pdf_path = r"<enter path from fileManager where ur pdf is located"  # Or your actual PDF
 pdf_rag = PDFRAG(pdf_path)
 
 # --- Model Call Functions ---
@@ -74,3 +74,4 @@ async def query_endpoint(request: Request):
             yield "Unknown model."
         generator = error_gen()
     return StreamingResponse(generator, media_type="text/plain")
+
